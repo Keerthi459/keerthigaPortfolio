@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern Dark Portfolio Design System */
+@layer base {
+  :root {
+    /* Dark Portfolio Theme */
+    --background: 210 15% 8%;
+    --background-secondary: 210 12% 12%;
+    --background-accent: 210 10% 16%;
+    --foreground: 210 40% 98%;
+    --foreground-muted: 210 20% 78%;
+
+    --card: 210 12% 12%;
+    --card-foreground: 210 40% 98%;
+    --card-border: 210 8% 20%;
+
+    --popover: 210 12% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Modern Blue Accent */
+    --primary: 217 91% 60%;
+    --primary-hover: 217 91% 55%;
+    --primary-foreground: 210 40% 98%;
+    --primary-glow: 217 91% 80%;
+
+    --secondary: 210 8% 20%;
+    --secondary-foreground: 210 40% 98%;
+    --secondary-hover: 210 8% 24%;
+
+    --muted: 210 8% 18%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 8% 20%;
+    --input: 210 8% 18%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Portfolio specific gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--background-secondary)) 50%, hsl(var(--background-accent)) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-hover)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--background-secondary)) 100%);
+    
+    /* Shadows with primary color */
+    --shadow-glow: 0 0 30px hsl(var(--primary) / 0.2);
+    --shadow-card: 0 8px 32px hsl(var(--background) / 0.8);
+    --shadow-hover: 0 12px 40px hsl(var(--primary) / 0.15);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Inter'] antialiased;
+    background: var(--gradient-hero);
+  }
+}
+
+@layer components {
+  /* Hero Button Variants */
+  .btn-hero {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover;
+    @apply px-8 py-4 rounded-xl font-medium transition-all duration-300;
+    @apply shadow-lg hover:shadow-xl hover:scale-105;
+    background: var(--gradient-primary);
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground;
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-300;
+    @apply hover:shadow-lg hover:scale-105;
+  }
+
+  /* Card Variants */
+  .card-glass {
+    @apply bg-card/50 backdrop-blur-lg border border-card-border;
+    @apply rounded-2xl p-6 transition-all duration-300;
+    @apply hover:bg-card/70 hover:border-primary/30;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-glow {
+    @apply card-glass;
+    @apply hover:shadow-[0_0_30px_hsl(var(--primary)/0.2)];
+  }
+
+  /* Typography */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent;
+  }
+
+  .text-hero {
+    @apply text-5xl md:text-7xl font-bold leading-tight;
+  }
+
+  .text-subtitle {
+    @apply text-xl md:text-2xl text-foreground-muted font-light;
+  }
+
+  /* Animations */
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Grid Layouts */
+  .grid-projects {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .grid-skills {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-4;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.2);
+  }
+  to {
+    box-shadow: 0 0 40px hsl(var(--primary) / 0.4);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
